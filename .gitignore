@@ -1,11 +1,32 @@
 node_modules/
+build/
 dist/
-dist-ssr/
-.env.local
-*.local
+coverage/
+.DS_Store
+*.log
+
+# Environment and local runtime secrets (never commit)
 .env
 .env.*
+.env*
 !.env.example
-.DS_Store
-coverage/
+*.key
+*.pem
+*.p12
+*.pfx
+master.key
+
+# Local runtime databases and state (root only — do not ignore skill data/ dirs)
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Local environment metadata (keep local, do not commit)
+metadata.json
+
+# Additional local and generated files
+dist-ssr/
+*.local
 .vscode/

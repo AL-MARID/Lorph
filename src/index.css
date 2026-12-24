@@ -1,6 +1,10 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --breakpoint-xs: 420px;
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter', 'Cairo', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'IBM Plex Sans Arabic', monospace;
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -36,64 +40,65 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 3.9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 3.9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 3.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    color-scheme: dark;
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
   }
 }
 
@@ -101,13 +106,35 @@
   * {
     @apply border-border;
   }
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
   body {
     @apply bg-background text-foreground;
   }
 }
 
+.custom-scrollbar {
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -115,16 +142,241 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.12);
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Horizontal-only scroller for inline data tables: preserves responsive X scrolling while never trapping vertical scroll */
+.custom-scrollbar-x {
+  overscroll-behavior-x: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Remove sharp outer-perimeter cell borders inside rounded DataTableBlock cards while keeping internal cell dividers */
+.lorph-data-table-inline thead tr:first-child th {
+  border-top-width: 0;
+}
+
+.lorph-data-table-inline tbody tr:last-child td {
+  border-bottom-width: 0;
+}
+
+.lorph-data-table-inline tr > th:first-child,
+.lorph-data-table-inline tr > td:first-child {
+  border-inline-start-width: 0;
+}
+
+.lorph-data-table-inline tr > th:last-child,
+.lorph-data-table-inline tr > td:last-child {
+  border-inline-end-width: 0;
+}
+
+.lorph-data-table-fullscreen thead tr:first-child th {
+  border-top-width: 0;
+}
+
+.lorph-data-table-fullscreen tr > th:first-child,
+.lorph-data-table-fullscreen tr > td:first-child {
+  border-inline-start-width: 0;
+}
+
+.lorph-data-table-fullscreen tr > th:last-child,
+.lorph-data-table-fullscreen tr > td:last-child {
+  border-inline-end-width: 0;
+}
+
+.lorph-scroll-area {
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+/* Skip offscreen layout/paint for long settled messages so composer typing & scrolling stay silky smooth */
+.lorph-msg-settled {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 280px;
 }
 
 /* Hide scrollbar for specific elements like the input textarea */
-.custom-scrollbar-hidden::-webkit-scrollbar {
+.custom-scrollbar-hidden::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
   width: 0px;
+  height: 0px;
+  display: none;
   background: transparent;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@keyframes shining-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-shining-wave {
+  background: linear-gradient(110deg, #404040 35%, #ffffff 50%, #404040 75%, #404040);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shining-wave 2s linear infinite;
+  display: inline-block;
+}
+
+/* Balanced Arabic / RTL + English / LTR typography without crowding */
+.lorph-prose p,
+.lorph-prose li,
+.lorph-prose blockquote,
+.lorph-prose h1,
+.lorph-prose h2,
+.lorph-prose h3,
+.lorph-prose h4 {
+  unicode-bidi: plaintext;
+}
+
+.lorph-prose [dir="rtl"] {
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.lorph-prose ul[dir="rtl"],
+.lorph-prose ol[dir="rtl"] {
+  padding-right: 1.35rem;
+  padding-left: 0;
+}
+
+.lorph-prose ul[dir="ltr"],
+.lorph-prose ol[dir="ltr"] {
+  padding-left: 1.35rem;
+  padding-right: 0;
+}
+
+.lorph-prose pre,
+.lorph-prose code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Native IBM Plex Sans Arabic & Inter typography across the entire app (including .font-sans, inputs, portals, and AI responses) */
+:root,
+html,
+html[dir="rtl"] {
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter', 'Cairo', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --default-font-family: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'IBM Plex Sans Arabic', monospace;
+  --default-mono-font-family: var(--font-mono);
+}
+
+html[dir="ltr"] {
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', 'Cairo', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --default-font-family: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'IBM Plex Sans Arabic', monospace;
+  --default-mono-font-family: var(--font-mono);
+}
+
+.lorph-prose {
+  font-family: var(--font-sans);
+}
+
+/* Silky-smooth choreographed RTL <-> LTR workspace switch */
+.lorph-lang-shell {
+  transition:
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lorph-lang-shell-idle {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.lorph-lang-shell-out-left {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0) scale(0.994);
+  filter: blur(3.5px);
+  will-change: opacity, transform, filter;
+}
+
+.lorph-lang-shell-out-right {
+  opacity: 0;
+  transform: translate3d(12px, 0, 0) scale(0.994);
+  filter: blur(3.5px);
+  will-change: opacity, transform, filter;
+}
+
+.lorph-lang-shell-in-left {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0) scale(0.994);
+  filter: blur(3px);
+  transition: none;
+  will-change: opacity, transform, filter;
+}
+
+.lorph-lang-shell-in-right {
+  opacity: 0;
+  transform: translate3d(12px, 0, 0) scale(0.994);
+  filter: blur(3px);
+  transition: none;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes lorph-search-pulse {
+  0% {
+    background-color: rgba(250, 204, 21, 0.16);
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35);
+  }
+  70% {
+    background-color: rgba(250, 204, 21, 0.08);
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.18);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.lorph-search-msg-flash {
+  border-radius: 1rem;
+  animation: lorph-search-pulse 2.6s ease-out forwards;
+}
+
+mark.lorph-search-hit {
+  background-color: rgba(250, 204, 21, 0.34);
+  color: #fef08a;
+  border-radius: 0.25rem;
+  padding: 0 0.15rem;
 }
