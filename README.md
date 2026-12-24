@@ -42,7 +42,6 @@ Lorph organizes every conversation around three explicit, per-session persisted 
 ### Major Architectural Upgrades
 
 - **Zero-Touch Ollama Cloud & Local Preservation**: Preserves Cloud Ollama and local Ollama streaming protocols and headers alongside live cloud/local model discovery and health testing.
-- **Strictly Separated Environment Controls (Nested Composer Tray)**: Workspaces, MCP Servers, and Skills live in a subtle nested shadow tray directly underneath the message composer—**not** inside the *Models & API Keys* modal—and each opens its own completely independent modal dialog with isolated state and dependencies.
 - **Encrypted Credential Vault & Hardened Local Security**: All provider API keys are kept strictly server-side inside an AES-encrypted `SecretVault` backed by SQLite (`node:sqlite`), with automatic local `.env` secret bootstrapping (`chmod 0600`), CSRF/Origin validation, session auth, rate limiting, and DNS-pinned SSRF protection (`urlGuard.ts`).
 - **Multi-Provider Routing & Error Recovery**: Unified `llmRouter` supporting 5 wire formats (`openai`, `anthropic`, `ollama`, `gemini`, `aihorde`), dynamic model discovery, provider health benchmarking, clear error diagnostics, and one-click fallback model retry.
 - **Per-Session Persistence & Instant Search Jump**: Remembers each chat's last `interactionMode` and `model` across reloads (including Agent-only sessions). Sidebar search supports Arabic normalization, smooth scrolling directly to the matched message, and temporary inline hit highlighting.
@@ -50,7 +49,7 @@ Lorph organizes every conversation around three explicit, per-session persisted 
 - **Native Code Graph & Sitemap Flow Engines**: Built-in dependency graphing (`codeGraphEngine.ts`) with CommonJS/ESM imports, HTML/CSS references, Python symbols, reverse dependencies, and DFS cycle detection, plus route/flow scanning (`sitemapFlowEngine.ts`).
 - **Registered Live Preview & Browser Verification**: Run-scoped loopback preview registration (`127.0.0.1:<port>`) with ephemeral tokens and 30-minute TTLs, allowing Playwright verification while blocking unregistered, cross-run, private-network, and metadata URLs.
 - **3D Scene Studio**: Integrated Three.js / React Three Fiber / Drei tooling (`threejsWorkspaceTools.ts` & `ThreeViewport.tsx`) for procedural scene generation and inspection.
-- **Bilingual RTL/LTR Craft**: Purpose-built Arabic (`IBM Plex Sans Arabic`, `Cairo`) and English (`Inter`) typography with dark and light themes across desktop and mobile viewports.
+- **Bilingual RTL/LTR Craft**: Purpose-built Arabic (`IBM Plex Sans Arabic`, `Cairo`) and English (`Inter`) typography with a cohesive dark theme across desktop and mobile viewports.
 
 ---
 
