@@ -2,9 +2,9 @@
 
 # Lorph Architecture & Sequence Diagrams (MERMAID.md)
 
-<a href="./lorph_v3_en_16x9.mp4">lorph_v3_en_16x9.mp4</a> · <a href="./MERMAID.ar.md">العربية</a>
+![Lorph Interface (English)](./assets/lorph-ui-en.png)
 
-This document provides comprehensive architectural diagrams, security flows, execution sequences, state machines, and database entity relationships for the **Lorph AI Platform** — covering the **zero-touch Ollama Cloud/Local protocol**, **multi-provider routing & encrypted vault**, **Deep Research & Trawl engine**, **Autonomous Local Agent**, **strictly separated environment modals**, and **SQLite persistence layer**.
+This document provides comprehensive architectural diagrams, security flows, execution sequences, state machines, and database entity relationships for the **Lorph Platform** — covering the **zero-touch Ollama Cloud/Local protocol**, **multi-provider routing & encrypted vault**, **Deep Research & Trawl engine**, **Autonomous Local Agent**, **strictly separated environment modals**, and **SQLite persistence layer**.
 
 > For setup instructions, feature overview, historical fixes, and community contribution guidelines, see [`README.md`](./README.md) ([النسخة العربية](./README.ar.md)).
 

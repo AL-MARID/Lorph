@@ -1,11 +1,14 @@
 node_modules/
 build/
 dist/
+dist-ssr/
 coverage/
 .DS_Store
 *.log
+*.local
+.vscode/
 
-# Environment and local runtime secrets (never commit)
+# Environment & secrets
 .env
 .env.*
 .env*
@@ -16,17 +19,12 @@ coverage/
 *.pfx
 master.key
 
-# Local runtime databases and state (root only — do not ignore skill data/ dirs)
+# Local database
 /data/
 *.db
 *.db-shm
 *.db-wal
 *.db-journal
 
-# Local environment metadata (keep local, do not commit)
+# Local metadata
 metadata.json
-
-# Additional local and generated files
-dist-ssr/
-*.local
-.vscode/

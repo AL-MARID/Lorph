@@ -2,7 +2,7 @@
 
 # Lorph — Open-Source Multi-Provider AI Chat, Deep Research & Autonomous Agent Platform
 
-<a href="./lorph_v3_en_16x9.mp4">lorph_v3_en_16x9.mp4</a> · <a href="./README.ar.md">العربية</a>
+![Lorph Interface (English)](./assets/lorph-ui-en.png)
 
 Lorph is a full-stack, local-first AI platform combining **high-speed multi-provider chat**, **iterative Deep Web Research**, and a **permission-gated Autonomous Coding & Browser Agent** inside a unified React 19 + Node.js/Express workspace.
 
@@ -229,8 +229,9 @@ Lorph is built with local-first, defense-in-depth engineering:
 │   └── lib/                        # PDF export & scroll utilities
 ├── shared/                         # Shared helpers across frontend & backend
 ├── .lorph/skills/                  # 5 pre-installed modular SKILL.md skill packs
-├── lorph_v3_en_16x9.mp4            # English MP4
-├── lorph_v3_ar_16x9.mp4            # Arabic MP4
+├── assets/
+│   ├── lorph-ui-en.png             # English UI screenshot (2880x1800)
+│   └── lorph-ui-ar.png             # Arabic RTL UI screenshot (2880x1800)
 ├── tests/                          # Automated Vitest suites covering adapters,
 │                                   # agent core, security, skills/MCP & workspace safety
 ├── .env.example                    # Safe environment variable template

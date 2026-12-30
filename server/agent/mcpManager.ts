@@ -206,7 +206,7 @@ export class McpManager implements DynamicToolProvider {
     const db = storageDb.getDatabase();
     const rawRow = db.prepare(`SELECT headers_json FROM mcp_servers WHERE id = ?`).get(id) as any;
 
-    const client = new Client({ name: 'lorph-ai-agent', version: '1.0.0' });
+    const client = new Client({ name: 'lorph-agent', version: '1.0.0' });
     let transport: any;
 
     try {

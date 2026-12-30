@@ -290,7 +290,7 @@ const wikipediaSearchProvider: SearchProviderAdapter = {
         timeoutMs: 4500,
         init: {
           signal,
-          headers: { 'User-Agent': 'LORPH-Agent/1.0 (https://lorph.ai)' },
+          headers: { 'User-Agent': 'LORPH-Agent/1.0' },
         },
       });
       if (!response.ok) return [];

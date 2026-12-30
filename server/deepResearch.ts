@@ -1224,7 +1224,7 @@ export class DeepResearchEngine {
       try {
         const data = await this.fetchJsonSafe<any>(
           `https://api.crossref.org/works?query=${encodeURIComponent(q)}&rows=8&select=DOI,title,URL,published-print,published-online`,
-          { 'User-Agent': 'Lorph-Research-Engine/2.0 (mailto:research@lorph.ai)' },
+          { 'User-Agent': 'Lorph-Research-Engine/2.0' },
           3500
         );
         const items = Array.isArray(data?.message?.items) ? data.message.items : [];
@@ -1282,7 +1282,7 @@ export class DeepResearchEngine {
       const wmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(wmQ)}&gsrlimit=6&prop=imageinfo&iiprop=url|mime|extmetadata&format=json`;
       const wmData = await this.fetchJsonSafe<any>(
         wmUrl,
-        { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+        { 'User-Agent': 'Lorph-Research-Engine/2.0' },
         3500
       );
       if (wmData) {
@@ -1315,7 +1315,7 @@ export class DeepResearchEngine {
         if (images.length >= 5) break;
         const ovData = await this.fetchJsonSafe<any>(
           `https://api.openverse.org/v1/images/?q=${encodeURIComponent(ovQ)}&page_size=6`,
-          { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)', 'Accept': 'application/json' },
+          { 'User-Agent': 'Lorph-Research-Engine/2.0', 'Accept': 'application/json' },
           3500
         );
         if (ovData) {
@@ -1432,7 +1432,7 @@ export class DeepResearchEngine {
       const wikiUrl = `${wikiBase}/w/rest.php/v1/search/page?q=${encodeURIComponent(sanitizedQuery)}&limit=6`;
       const data = await this.fetchJsonSafe<any>(
         wikiUrl,
-        { 'User-Agent': 'Lorph-Research-Engine/2.0 (Modern Browser Search; contact@lorph.ai)' },
+        { 'User-Agent': 'Lorph-Research-Engine/2.0 (Modern Browser Search)' },
         3800
       );
 
@@ -1446,7 +1446,7 @@ export class DeepResearchEngine {
         const ftUrl = `${wikiBase}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(sanitizedQuery)}&format=json&srlimit=8`;
         const ftData = await this.fetchJsonSafe<any>(
           ftUrl,
-          { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+          { 'User-Agent': 'Lorph-Research-Engine/2.0' },
           3500
         );
         if (ftData?.query && Array.isArray(ftData.query.search)) {
@@ -1515,7 +1515,7 @@ export class DeepResearchEngine {
           const extUrl = `${wikiBase}/w/api.php?action=query&prop=extlinks|langlinks&ellimit=50&lllimit=20&titles=${encodeURIComponent(page.key)}&format=json`;
           const extData = await this.fetchJsonSafe<any>(
             extUrl,
-            { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+            { 'User-Agent': 'Lorph-Research-Engine/2.0' },
             3800
           );
           if (extData?.query?.pages) {
@@ -1547,7 +1547,7 @@ export class DeepResearchEngine {
                   }
                   const sExtData = await this.fetchJsonSafe<any>(
                     `https://${sister.lang}.wikipedia.org/w/api.php?action=query&prop=extlinks&ellimit=45&titles=${encodeURIComponent(sister['*'])}&format=json`,
-                    { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+                    { 'User-Agent': 'Lorph-Research-Engine/2.0' },
                     3500
                   );
                   if (sExtData?.query?.pages) {
@@ -1592,7 +1592,7 @@ export class DeepResearchEngine {
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(targetQ)}&sort=stars&order=desc&per_page=18`;
     const data = await this.fetchJsonSafe<any>(
       url,
-      { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+      { 'User-Agent': 'Lorph-Research-Engine/2.0' },
       3800
     );
     if (data && Array.isArray(data.items)) {
@@ -1634,7 +1634,7 @@ export class DeepResearchEngine {
       const url = `https://export.arxiv.org/api/query?search_query=${boolQuery}&start=0&max_results=5`;
       const xml = await this.fetchTextSafe(
         url,
-        { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+        { 'User-Agent': 'Lorph-Research-Engine/2.0' },
         3500
       );
       if (xml) {
@@ -1668,7 +1668,7 @@ export class DeepResearchEngine {
     const url = `https://api.openalex.org/works?search=${encodeURIComponent(sanitizedQuery)}&per-page=6`;
     const data = await this.fetchJsonSafe<any>(
       url,
-      { 'User-Agent': 'Lorph-Research-Engine/2.0 (contact@lorph.ai)' },
+      { 'User-Agent': 'Lorph-Research-Engine/2.0' },
       3500
     );
     if (data && Array.isArray(data.results)) {

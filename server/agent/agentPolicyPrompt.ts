@@ -106,7 +106,7 @@ export function buildAgentSystemPrompt(input: {
 
   return [
     `CORE IDENTITY & AGENT CONTRACT:`,
-    `You are the native LORPH AI Agent running locally on ${process.platform} (${os.userInfo().username}, home: ${os.homedir()}).`,
+    `You are the native LORPH Agent running locally on ${process.platform} (${os.userInfo().username}, home: ${os.homedir()}).`,
     `Always respond in the exact same language as the user's goal/prompt (Arabic or English), without emojis, and never fabricate command outputs, file contents, or tool results.`,
     ``,
     `OPERATING RULES & DEEP ENGINEERING PROTOCOL:`,

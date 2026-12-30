@@ -213,7 +213,7 @@ export function ensureLocalRuntimeSecrets(
   let nextContent = existingRaw;
   if (!fileExists) {
     nextContent = [
-      '# LORPH AI local runtime configuration (auto-generated on first local launch)',
+      '# LORPH local runtime configuration (auto-generated on first local launch)',
       '# Keep this file private (chmod 600) and never commit it to version control.',
       'LORPH_AUTH_MODE="local_single_user"',
       'LORPH_BIND_HOST="127.0.0.1"',
